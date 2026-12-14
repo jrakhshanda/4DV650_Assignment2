@@ -1,0 +1,80 @@
+% TikZ body for the AMR hub queueing-network diagram.
+% This file is NOT a standalone document -- it's \input{} directly inside a
+% figure environment in main.tex (which already loads \usepackage{tikz} and
+% \usetikzlibrary{arrows.meta, positioning, fit} in its preamble).
+%
+% If you want to preview/edit THIS diagram on its own without recompiling
+% the whole report, wrap it temporarily in:
+%   \documentclass[tikz,border=5pt]{standalone}
+%   \usetikzlibrary{arrows.meta, positioning, fit}
+%   \begin{document}
+%   ...this file's content...
+%   \end{document}
+
+\begin{tikzpicture}[
+    font=\scriptsize,
+    server/.style={draw, rectangle, minimum width=1.4cm, minimum height=1cm, fill=blue!15},
+    buffer/.style={draw, rectangle, minimum width=0.7cm, minimum height=1cm, fill=gray!12},
+    depot/.style={draw, rectangle, rounded corners, minimum width=2.4cm, minimum height=1cm, fill=red!10},
+    station/.style={draw, dashed, inner sep=5pt},
+    arr/.style={-{Latex[length=2mm]}},
+    redirect/.style={-{Latex[length=2mm]}, dashed, red!70!black},
+]
+% ---------- Station 1: server + 3 labeled buffer slots ----------
+\node[server] (S1srv) at (0,0) {S1 server};
+\node[buffer] (S1b1) at (1.25,0) {1};
+\node[buffer] (S1b2) at (1.95,0) {2};
+\node[buffer] (S1b3) at (2.65,0) {3};
+\node[station, fit=(S1srv)(S1b1)(S1b2)(S1b3)] (S1box) {};
+\node[above=2pt of S1box, align=center] {\scriptsize Inspection\\\scriptsize (1.0 min, constant)};
+\node[below=2pt of S1box] {\tiny buffer (3 waiting spots)};
+
+% ---------- Station 2 ----------
+\node[server] (S2srv) at (6.4,0) {S2 server};
+\node[buffer] (S2b1) at (7.65,0) {1};
+\node[buffer] (S2b2) at (8.35,0) {2};
+\node[buffer] (S2b3) at (9.05,0) {3};
+\node[station, fit=(S2srv)(S2b1)(S2b2)(S2b3)] (S2box) {};
+\node[above=2pt of S2box, align=center] {\scriptsize Diagnostic \& branch\\\scriptsize (45\%/45\%/10\%)};
+\node[below=2pt of S2box] {\tiny buffer (3 waiting spots)};
+
+% ---------- Station 3 (reached from S2's 10% branch) ----------
+\node[server] (S3srv) at (9.05,-4.0) {S3 server};
+\node[buffer] (S3b1) at (10.3,-4.0) {1};
+\node[buffer] (S3b2) at (11.0,-4.0) {2};
+\node[buffer] (S3b3) at (11.7,-4.0) {3};
+\node[station, fit=(S3srv)(S3b1)(S3b2)(S3b3)] (S3box) {};
+\node[above=2pt of S3box, align=center] {\scriptsize Heavy repair\\\scriptsize U(6.0, 10.0) min};
+\node[below=2pt of S3box] {\tiny buffer (3 waiting spots)};
+
+% ---------- Depot (shared redirect target) ----------
+\node[depot] (depot) at (4.3,-4.0) {Off-site depot};
+
+% ---------- Arrivals ----------
+\node[align=center] (arrnode) at (-2.6,0) {Poisson arrivals\\$\lambda=45$/hr};
+\draw[arr] (arrnode.east) -- (S1box.west);
+
+% ---------- Main flow ----------
+\draw[arr] (S1box.east) -- (S2box.west) node[midway, above=1pt] {complete S1};
+
+\draw[arr] (S2box.north) -- ++(0,1.1) node[pos=0.55, left] {90\%}
+    -- ++(2.6,0) node[midway, above, align=center] {exit hub\\\scriptsize(45\% recal., 45\% align.)};
+
+\draw[arr] (S2box.east) -- ++(0.9,0) node[midway, above] {10\%}
+    |- (S3box.north) node[pos=0.8, right] {heavy repair};
+
+\draw[arr] (S3box.east) -- ++(1.6,0) node[midway, above] {exit hub};
+
+% ---------- Redirects (buffer full) ----------
+\draw[redirect] (S1box.south) |- ++(0,-1.0) -| (depot.north)
+    node[pos=0.5, above, red!70!black, sloped] {redirect: buffer full};
+\draw[redirect] (S3box.west) -- (depot.east)
+    node[midway, above, red!70!black] {redirect: buffer full};
+
+% ---------- Legend ----------
+\node[server, minimum width=0.9cm, minimum height=0.6cm] at (0,-2.0) (legserv) {};
+\node[right=4pt of legserv] {\scriptsize server (1 active job)};
+\node[buffer, minimum width=0.55cm, minimum height=0.6cm] at (0,-2.7) (legbuf) {};
+\node[right=4pt of legbuf] {\scriptsize buffer slot (waiting)};
+
+\end{tikzpicture}

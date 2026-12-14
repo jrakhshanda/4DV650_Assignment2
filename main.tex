@@ -1,0 +1,165 @@
+% 4DV650/4DT901 Assignment 2 -- report skeleton.
+% Fill in every [PLACEHOLDER]. Structure-only scaffold: sections and
+% required subsections match the assignment sheet exactly so nothing is
+% missed. Times New Roman 12pt and page-limit constraints are set up below.
+%
+% Compile: pdflatex main.tex (run twice if cross-references are added)
+% The queueing-network diagram is drawn with TikZ directly below (Section 2.2)
+% -- no external PDF, so this is the only file you need to compile.
+
+\documentclass[12pt]{article}
+
+% --- Times New Roman substitute (standard on most LaTeX installs) ---
+\usepackage{mathptmx}       % Times-like text + math font
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}       % clean table rules
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit}
+
+\title{Systems Modeling and Simulation -- Assignment 2\\
+\large Robotic Maintenance Hub: Discrete-Event Simulation}
+\author{Rakhshanda Jabeen}
+% NOTE: the assignment sheet requires groups of 2 ("The names of both
+% group members must be reported with the submission"). If you have a
+% partner for this submission, add them back with:
+%   \author{Rakhshanda Jabeen \and [PARTNER NAME]}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% Title page / author names do NOT count against the 5-page limit per the
+% assignment sheet -- keep this page minimal, no need for extra content here.
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+
+% ============================================================
+\section{Problem Overview}
+% [PLACEHOLDER: 2-3 sentences restating the scenario in your own words --
+% AMR fleet, three-stage hub, finite buffers, redirection to off-site depot.
+% Do not copy the assignment sheet's wording; paraphrase from understanding.]
+
+% ============================================================
+\section{Task 1: Simulation}
+
+\subsection{Solution Approach}
+% [PLACEHOLDER: Task 1.1 -- plain description of how you solved the problem.
+% E.g.: built a next-event time-advance DES in Python, modeled three
+% stations in series with finite buffers and probabilistic branching at S2,
+% ran N independent replications to get statistically defensible estimates.]
+
+\subsection{Event-Graph}
+% [PLACEHOLDER: Task 1.2 -- insert your Event-Graph figure and explain it.
+% Figure below is a queueing-network diagram, NOT the formal event graph
+% (events as nodes, scheduling edges with conditions/delays). Draw the
+% actual event graph separately -- see note after the figure.]
+
+\begin{figure}[h]
+    \centering
+    \input{queueing_diagram.tex}
+    \caption{Queueing-network view of the AMR maintenance hub (stations,
+    buffers, and redirection paths). [PLACEHOLDER: this shows the physical
+    network layout -- pair it with the Event-Graph figure below, which is a
+    different diagram -- see note after this figure.]}
+    \label{fig:network}
+\end{figure}
+
+% [PLACEHOLDER: The formal Event-Graph the assignment asks for has EVENTS
+% as nodes (ARR, S1_START, S1_END, S2_START, S2_END, S3_START, S3_END) and
+% edges labeled with (condition, delay) per the Birta & Arbez notation from
+% the course textbook. You said you've built a TikZ queueing diagram before
+% -- the event-graph itself is a DIFFERENT kind of diagram (nodes = events,
+% not stations). If you want, we can build that one too as its own TikZ
+% file once you're comfortable with which events/edges are correct -- don't
+% paste a table you don't understand, work through it with the event list
+% we discussed in chat first.]
+
+\subsection{Simulation Components and Organization}
+% [PLACEHOLDER: Task 1.3]
+
+\subsubsection{System State Representation}
+% [PLACEHOLDER: describe state variables -- server busy/idle per station,
+% buffer contents, future event list, statistics accumulators.]
+
+\subsubsection{Event Processing}
+% [PLACEHOLDER: describe the next-event time-advance loop -- pop earliest
+% event from FEL, advance clock, execute handler, schedule follow-on events.]
+
+\subsubsection{Statistics Collected}
+% [PLACEHOLDER: list each statistic and the formula/method used to compute
+% it -- redirect rate, utilization, throughput, waiting times per stage,
+% total sojourn time.]
+
+% ============================================================
+\section{Task 2: Experiments}
+
+\subsection{Simulation Type}
+% [PLACEHOLDER: Task 2.1 -- terminating vs steady-state, and WHY. State the
+% reasoning explicitly; this is graded on justification, not just the
+% answer.]
+
+\subsection{Experiment Design for 95\% Confidence}
+% [PLACEHOLDER: Task 2.2 -- number of replications (or batches), seeding
+% strategy, run length, how this yields a 95% CI.]
+
+\subsection{Data Collection}
+% [PLACEHOLDER: Task 2.3 -- brief note on what raw data was collected; full
+% raw data goes in the submission ZIP, NOT pasted here.]
+
+% ============================================================
+\section{Task 3: Output Analysis}
+
+\subsection{Results}
+% [PLACEHOLDER: Task 3.1 -- one table per measure of interest, each with
+% sample average, sample variance, and 95% CI half-width.]
+
+\begin{table}[h]
+    \centering
+    \caption{[PLACEHOLDER: e.g. Redirect rate and throughput summary]}
+    \begin{tabular}{lccc}
+        \toprule
+        Measure & Sample mean & Sample variance & 95\% CI half-width \\
+        \midrule
+        \textit{TODO measure 1} & & & \\
+        \textit{TODO measure 2} & & & \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:results1}
+\end{table}
+
+\subsection{Validation}
+% [PLACEHOLDER: Task 3.2 -- sanity checks: conservation of flow
+% (arrivals = completions + redirects + still-in-system), utilization
+% bounds, comparison against rough analytical approximation if feasible.]
+
+% ============================================================
+\section{Assumptions and Approximations}
+% [PLACEHOLDER: list every modeling decision not fully specified by the
+% assignment. At minimum cover: the S2 buffer-full behavior (the sheet
+% states an explicit redirect rule for S1 and S3 but not S2 -- state
+% clearly which assumption you made and why), queue discipline (FIFO),
+% independence of arrivals/service times, simulation horizon length,
+% warm-up handling if steady-state was used instead of terminating.]
+
+% ============================================================
+\section{Use of AI Tools}
+% Required by the assignment sheet: "Any use of AI tools must be reported...
+% specify which parts were assisted and how they contributed."
+% [PLACEHOLDER: be specific and honest. Example structure below -- edit to
+% match what actually happened.]
+%
+% Example: "Claude (Anthropic) was used to help design the Python
+% implementation of the discrete-event simulation engine (event list
+% management, event handler structure) and to explain/review simulation
+% methodology (next-event time-advance mechanics, confidence interval
+% computation). The Event-Graph, assumptions, experiment design choices,
+% and all analysis/interpretation in this report are the authors' own."
+
+\end{document}
